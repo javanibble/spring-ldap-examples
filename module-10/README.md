@@ -2,6 +2,8 @@
 
 This module tests one small `LdapTemplate` service against five kinds of test directory: Spring LDAP's `EmbeddedLdapServer`, the `TestContextSourceFactoryBean` from `spring-ldap-test`, an UnboundID server that is reset between tests, Spring Boot's `@DataLdapTest` slice, and a real OpenLDAP server in a Testcontainers container.
 
+**Guide:** [Testing Spring LDAP Code](https://www.javanibble.com/spring-ldap-guides/ldap-testing/) explains the concepts behind this module step by step.
+
 ## Table of Contents
 
 - [Module 10: Testing LDAP Code](#module-10-testing-ldap-code)

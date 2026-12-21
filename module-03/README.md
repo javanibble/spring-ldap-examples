@@ -2,6 +2,8 @@
 
 This module builds search filters with `LdapQueryBuilder` and the filter classes, shows how LDAP injection works and how Spring LDAP's escaping prevents it, and builds and takes apart distinguished names with `LdapNameBuilder` and `LdapUtils`. It ends with a small helper that builds the DN of every Example Bank customer.
 
+**Guide:** [Queries, Filters and Distinguished Names in Spring LDAP](https://www.javanibble.com/spring-ldap-guides/ldap-queries-filters/) explains the concepts behind this module step by step.
+
 ## Table of Contents
 
 - [Module 3: Queries, Filters and Distinguished Names](#module-3-queries-filters-and-distinguished-names)

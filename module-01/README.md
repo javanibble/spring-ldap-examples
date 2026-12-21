@@ -2,6 +2,8 @@
 
 This module runs a first directory search three ways: with raw JNDI, with Spring LDAP's `LdapClient`, and inside a Spring Boot application. Along the way it covers how an LDAP directory is organized (DNs, RDNs, object classes, search scopes) and how Spring LDAP turns JNDI's checked exceptions into unchecked ones.
 
+**Guide:** [Getting Started With Spring LDAP](https://www.javanibble.com/spring-ldap-guides/ldap-getting-started/) explains the concepts behind this module step by step.
+
 ## Table of Contents
 
 - [Module 1: Foundations](#module-1-foundations)

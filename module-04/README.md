@@ -2,6 +2,8 @@
 
 This module writes to the directory with `LdapClient`: registering a new customer with `bind`, hashing their password, changing attributes with `modify` and the three modification operations, renaming and moving entries, and deleting single entries and whole branches. It ends by doing the same writes with `LdapTemplate`.
 
+**Guide:** [Creating, Updating and Deleting Entries in Spring LDAP](https://www.javanibble.com/spring-ldap-guides/ldap-writing-entries/) explains the concepts behind this module step by step.
+
 ## Table of Contents
 
 - [Module 4: Creating, Updating and Deleting Entries](#module-4-creating-updating-and-deleting-entries)

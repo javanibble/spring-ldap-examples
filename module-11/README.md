@@ -2,6 +2,8 @@
 
 This module exports a large branch of customers past the server's size limit. It shows how a server-side limit silently cuts a search short, pages through results with the paged results control, has the server sort with the sort control, and writes a request control of its own: the LDAP assertion control.
 
+**Guide:** [Request Controls and Paged Results in Spring LDAP](https://www.javanibble.com/spring-ldap-guides/ldap-paged-results/) explains the concepts behind this module step by step.
+
 ## Table of Contents
 
 - [Module 11: Request Controls and Paged Results](#module-11-request-controls-and-paged-results)

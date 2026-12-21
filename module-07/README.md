@@ -2,6 +2,8 @@
 
 This module replaces hand-written queries with a Spring Data LDAP repository. It declares a `CustomerRepository`, uses it in Spring Boot through `@DataLdapTest` and in plain Spring through `@EnableLdapRepositories`, derives queries from method names and `@Query`, and serves customers over a small REST API.
 
+**Guide:** [Spring Data LDAP Repositories](https://www.javanibble.com/spring-ldap-guides/ldap-repositories/) explains the concepts behind this module step by step.
+
 ## Table of Contents
 
 - [Module 7: Spring Data LDAP Repositories](#module-7-spring-data-ldap-repositories)

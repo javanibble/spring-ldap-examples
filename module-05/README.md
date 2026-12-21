@@ -2,6 +2,8 @@
 
 This module looks at `DirContextAdapter`, the object behind every `DirContextOperations` that Spring LDAP hands you. It reads entries through the adapter, lets the adapter track your changes and turn them into the smallest set of modifications, creates new entries from an adapter, and configures how multi-valued attributes are changed.
 
+**Guide:** [DirContextAdapter and Context Mappers in Spring LDAP](https://www.javanibble.com/spring-ldap-guides/ldap-dircontextadapter/) explains the concepts behind this module step by step.
+
 ## Table of Contents
 
 - [Module 5: DirContextAdapter and Context Mappers](#module-5-dircontextadapter-and-context-mappers)

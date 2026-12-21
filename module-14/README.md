@@ -2,6 +2,8 @@
 
 This module signs customers in to an online-banking web application with Spring Security's LDAP support. It compares the bind and password-comparison authenticators, turns directory groups into roles, maps the customer's entry to `UserDetails`, and wires everything into a Spring Boot application with form login and role-based access.
 
+**Guide:** [Spring Security LDAP Login](https://www.javanibble.com/spring-ldap-guides/ldap-spring-security/) explains the concepts behind this module step by step.
+
 ## Table of Contents
 
 - [Module 14: Spring Security LDAP Login](#module-14-spring-security-ldap-login)

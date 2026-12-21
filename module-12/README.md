@@ -2,6 +2,8 @@
 
 This module closes a customer account in several directory steps and makes them all-or-nothing. LDAP itself has no transactions, so Spring LDAP records every change and undoes it when a later step fails. The module configures this with `ContextSourceTransactionManager` and `@Transactional`, looks at how deletes are made reversible with temporary entries, and shows what a compensating transaction cannot do.
 
+**Guide:** [Compensating Transactions in Spring LDAP](https://www.javanibble.com/spring-ldap-guides/ldap-transactions/) explains the concepts behind this module step by step.
+
 ## Table of Contents
 
 - [Module 12: Compensating Transactions](#module-12-compensating-transactions)

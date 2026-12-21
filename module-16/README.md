@@ -2,6 +2,8 @@
 
 This module brings the course together in one Spring Boot application: a REST API for the Example Bank customer directory. Customers are registered, read, searched, updated and closed. Logins are checked with a lockout, passwords are reset, customer segments are managed, and customers are imported from LDIF and exported page by page. Closing an account is a compensating transaction, every directory call is observed, and the directory's health is exposed through Actuator.
 
+**Guide:** [Building a Customer Directory With Spring LDAP](https://www.javanibble.com/spring-ldap-guides/ldap-capstone/) explains the concepts behind this module step by step.
+
 ## Table of Contents
 
 - [Module 16: Capstone – Example Bank Customer Directory](#module-16-capstone--example-bank-customer-directory)

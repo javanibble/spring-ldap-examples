@@ -2,6 +2,8 @@
 
 This module goes below `LdapClient` and towards production. It runs JNDI code directly with `ContextExecutor` and `SearchExecutor`, sends an LDAP extended operation, walks through Spring LDAP's exception hierarchy, observes directory operations with Micrometer, reports directory health, and sets connect and read timeouts.
 
+**Guide:** [Low-Level APIs, Observability and Production in Spring LDAP](https://www.javanibble.com/spring-ldap-guides/ldap-production/) explains the concepts behind this module step by step.
+
 ## Table of Contents
 
 - [Module 15: Low-Level APIs, Observability and Production](#module-15-low-level-apis-observability-and-production)

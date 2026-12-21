@@ -2,6 +2,8 @@
 
 This module maps directory entries to annotated Java classes with Spring LDAP's Object-Directory Mapping. It covers `@Entry`, `@Id`, `@Attribute`, `@DnAttribute` and `@Transient`, finds, creates, updates and deletes entities with `LdapTemplate`, manages group membership as a set of DNs, and adds a custom converter. A failure demo shows the mistakes ODM reports.
 
+**Guide:** [Object-Directory Mapping in Spring LDAP](https://www.javanibble.com/spring-ldap-guides/ldap-odm/) explains the concepts behind this module step by step.
+
 ## Table of Contents
 
 - [Module 6: Object-Directory Mapping (ODM)](#module-6-object-directory-mapping-odm)

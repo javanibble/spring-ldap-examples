@@ -2,6 +2,8 @@
 
 This module configures how Spring LDAP connects: several server URLs with failover, JNDI environment properties such as timeouts, anonymous reads, injecting the base DN, StartTLS and LDAPS with your own trust store, the `LdapTemplate` options you will meet in existing code, and a connection pool built on Commons Pool 2.
 
+**Guide:** [Configuration and Connection Pooling in Spring LDAP](https://www.javanibble.com/spring-ldap-guides/ldap-configuration-pooling/) explains the concepts behind this module step by step.
+
 ## Table of Contents
 
 - [Module 8: Configuration and Connection Pooling](#module-8-configuration-and-connection-pooling)

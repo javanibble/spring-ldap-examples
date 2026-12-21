@@ -2,6 +2,8 @@
 
 This module checks customer passwords against the directory. It uses `LdapClient.authenticate()`, which searches for the customer's entry and then binds as that customer. It shows what happens with wrong passwords, unknown users and empty passwords. It then builds a login service that locks an account after five failures, and a password service that changes and resets passwords.
 
+**Guide:** [Authenticating Customers With Spring LDAP](https://www.javanibble.com/spring-ldap-guides/ldap-authentication/) explains the concepts behind this module step by step.
+
 ## Table of Contents
 
 - [Module 9: Authenticating Customers](#module-9-authenticating-customers)

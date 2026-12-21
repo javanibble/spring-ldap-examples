@@ -2,6 +2,8 @@
 
 This module reads the directory with `LdapClient`: mapping entries to Java objects with `AttributesMapper` and `ContextMapper`, choosing the right result method (`single`, `optional`, `list`, `set`, `stream`), looking up entries by DN, and controlling scope and limits. It ends with a small customer directory service, written with `LdapClient` and again with `LdapTemplate`.
 
+**Guide:** [Searching and Lookups in Spring LDAP](https://www.javanibble.com/spring-ldap-guides/ldap-searching/) explains the concepts behind this module step by step.
+
 ## Table of Contents
 
 - [Module 2: Searching and Lookups with LdapClient](#module-2-searching-and-lookups-with-ldapclient)

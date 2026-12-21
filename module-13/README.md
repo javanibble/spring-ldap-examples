@@ -2,6 +2,8 @@
 
 This module reads and writes LDIF, the text format for directory entries. It parses files with `StrictLdifParser` from `spring-ldap-ldif-core`, writes them with a small `LdifWriter` (Spring LDAP has no LDIF writer), generates and bulk-imports 10,000 customers, and reads a group with 2,500 members with `DefaultIncrementalAttributesMapper`.
 
+**Guide:** [LDIF Parsing and Bulk Loading in Spring LDAP](https://www.javanibble.com/spring-ldap-guides/ldap-ldif/) explains the concepts behind this module step by step.
+
 ## Table of Contents
 
 - [Module 13: LDIF Parsing and Bulk Loading](#module-13-ldif-parsing-and-bulk-loading)
