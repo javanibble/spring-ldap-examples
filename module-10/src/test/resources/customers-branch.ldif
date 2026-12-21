@@ -1,0 +1,93 @@
+# Everything below ou=customers (not ou=customers itself): what LdapTestUtils.cleanAndSetup reloads after it has
+# emptied that branch (Module 10.3).
+
+dn: c=NL,ou=customers,dc=example,dc=bank
+objectClass: top
+objectClass: country
+c: NL
+
+dn: c=DE,ou=customers,dc=example,dc=bank
+objectClass: top
+objectClass: country
+c: DE
+
+dn: uid=emma,c=NL,ou=customers,dc=example,dc=bank
+objectClass: top
+objectClass: person
+objectClass: organizationalPerson
+objectClass: inetOrgPerson
+uid: emma
+cn: Emma de Vries
+givenName: Emma
+sn: de Vries
+mail: emma@example.nl
+telephoneNumber: +31 20 555 0101
+preferredLanguage: nl
+userPassword: Emma-2026
+
+dn: uid=sophie,c=NL,ou=customers,dc=example,dc=bank
+objectClass: top
+objectClass: person
+objectClass: organizationalPerson
+objectClass: inetOrgPerson
+uid: sophie
+cn: Sophie Jansen
+givenName: Sophie
+sn: Jansen
+mail: sophie@example.nl
+preferredLanguage: nl
+userPassword: Sophie-2026
+
+dn: uid=liam,c=NL,ou=customers,dc=example,dc=bank
+objectClass: top
+objectClass: person
+objectClass: organizationalPerson
+objectClass: inetOrgPerson
+uid: liam
+cn: Liam Bakker
+givenName: Liam
+sn: Bakker
+mail: liam@example.nl
+mail: liam.bakker@work.example
+preferredLanguage: en
+userPassword: Liam-2026
+
+dn: uid=lucas,c=DE,ou=customers,dc=example,dc=bank
+objectClass: top
+objectClass: person
+objectClass: organizationalPerson
+objectClass: inetOrgPerson
+uid: lucas
+cn: Lucas Schmidt
+givenName: Lucas
+sn: Schmidt
+mail: lucas@example.de
+telephoneNumber: +49 30 555 0202
+preferredLanguage: de
+userPassword: Lucas-2026
+
+dn: uid=mia,c=DE,ou=customers,dc=example,dc=bank
+objectClass: top
+objectClass: person
+objectClass: organizationalPerson
+objectClass: inetOrgPerson
+uid: mia
+cn: Mia Weber
+givenName: Mia
+sn: Weber
+mail: mia@example.de
+preferredLanguage: de
+userPassword: Mia-2026
+
+dn: uid=finn,c=DE,ou=customers,dc=example,dc=bank
+objectClass: top
+objectClass: person
+objectClass: organizationalPerson
+objectClass: inetOrgPerson
+uid: finn
+cn: Finn Schneider
+givenName: Finn
+sn: Schneider
+mail: finn@example.de
+preferredLanguage: en
+userPassword: Finn-2026

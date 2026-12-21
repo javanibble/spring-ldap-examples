@@ -1,0 +1,165 @@
+# Example Bank customer directory (CIAM) – the seed data every module starts from.
+#
+# dc=example,dc=bank
+# ├── ou=customers      c=NL and c=DE country branches holding inetOrgPerson customers
+# ├── ou=applications   cn=online-banking, the service account the app binds as
+# ├── ou=groups         cn=premium, cn=beta-testers (groupOfNames)
+# └── ou=closed         closed customer accounts
+#
+# Passwords are in clear text so the file loads into any server. The test directory in each module hashes
+# them to {SSHA256} on import; Spring Boot's embedded server stores them as they are.
+#
+#   emma / Emma-2026      lucas / Lucas-2026     sophie / Sophie-2026
+#   liam / Liam-2026      mia / Mia-2026         finn / Finn-2026
+#   online-banking / online-banking-secret
+
+dn: dc=example,dc=bank
+objectClass: top
+objectClass: domain
+dc: example
+
+dn: ou=customers,dc=example,dc=bank
+objectClass: top
+objectClass: organizationalUnit
+ou: customers
+
+dn: c=NL,ou=customers,dc=example,dc=bank
+objectClass: top
+objectClass: country
+c: NL
+
+dn: c=DE,ou=customers,dc=example,dc=bank
+objectClass: top
+objectClass: country
+c: DE
+
+dn: uid=emma,c=NL,ou=customers,dc=example,dc=bank
+objectClass: top
+objectClass: person
+objectClass: organizationalPerson
+objectClass: inetOrgPerson
+uid: emma
+cn: Emma de Vries
+givenName: Emma
+sn: de Vries
+mail: emma@example.nl
+telephoneNumber: +31 20 555 0101
+preferredLanguage: nl
+userPassword: Emma-2026
+
+dn: uid=sophie,c=NL,ou=customers,dc=example,dc=bank
+objectClass: top
+objectClass: person
+objectClass: organizationalPerson
+objectClass: inetOrgPerson
+uid: sophie
+cn: Sophie Jansen
+givenName: Sophie
+sn: Jansen
+mail: sophie@example.nl
+preferredLanguage: nl
+userPassword: Sophie-2026
+
+dn: uid=liam,c=NL,ou=customers,dc=example,dc=bank
+objectClass: top
+objectClass: person
+objectClass: organizationalPerson
+objectClass: inetOrgPerson
+uid: liam
+cn: Liam Bakker
+givenName: Liam
+sn: Bakker
+mail: liam@example.nl
+mail: liam.bakker@work.example
+preferredLanguage: en
+userPassword: Liam-2026
+
+dn: uid=lucas,c=DE,ou=customers,dc=example,dc=bank
+objectClass: top
+objectClass: person
+objectClass: organizationalPerson
+objectClass: inetOrgPerson
+uid: lucas
+cn: Lucas Schmidt
+givenName: Lucas
+sn: Schmidt
+mail: lucas@example.de
+telephoneNumber: +49 30 555 0202
+preferredLanguage: de
+userPassword: Lucas-2026
+
+dn: uid=mia,c=DE,ou=customers,dc=example,dc=bank
+objectClass: top
+objectClass: person
+objectClass: organizationalPerson
+objectClass: inetOrgPerson
+uid: mia
+cn: Mia Weber
+givenName: Mia
+sn: Weber
+mail: mia@example.de
+preferredLanguage: de
+userPassword: Mia-2026
+
+dn: uid=finn,c=DE,ou=customers,dc=example,dc=bank
+objectClass: top
+objectClass: person
+objectClass: organizationalPerson
+objectClass: inetOrgPerson
+uid: finn
+cn: Finn Schneider
+givenName: Finn
+sn: Schneider
+mail: finn@example.de
+preferredLanguage: en
+userPassword: Finn-2026
+
+dn: ou=applications,dc=example,dc=bank
+objectClass: top
+objectClass: organizationalUnit
+ou: applications
+
+dn: cn=online-banking,ou=applications,dc=example,dc=bank
+objectClass: top
+objectClass: applicationProcess
+objectClass: simpleSecurityObject
+cn: online-banking
+description: Online banking app; binds to read and manage customers
+userPassword: online-banking-secret
+
+dn: ou=groups,dc=example,dc=bank
+objectClass: top
+objectClass: organizationalUnit
+ou: groups
+
+dn: cn=premium,ou=groups,dc=example,dc=bank
+objectClass: top
+objectClass: groupOfNames
+cn: premium
+description: Premium banking customers
+member: uid=emma,c=NL,ou=customers,dc=example,dc=bank
+member: uid=lucas,c=DE,ou=customers,dc=example,dc=bank
+
+dn: cn=beta-testers,ou=groups,dc=example,dc=bank
+objectClass: top
+objectClass: groupOfNames
+cn: beta-testers
+description: Customers who try new app features first
+member: uid=sophie,c=NL,ou=customers,dc=example,dc=bank
+member: uid=lucas,c=DE,ou=customers,dc=example,dc=bank
+
+dn: ou=closed,dc=example,dc=bank
+objectClass: top
+objectClass: organizationalUnit
+ou: closed
+
+dn: uid=olivia,ou=closed,dc=example,dc=bank
+objectClass: top
+objectClass: person
+objectClass: organizationalPerson
+objectClass: inetOrgPerson
+uid: olivia
+cn: Olivia Visser
+givenName: Olivia
+sn: Visser
+mail: olivia@example.nl

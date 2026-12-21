@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+
+	<parent>
+		<groupId>com.javanibble</groupId>
+		<artifactId>spring-ldap-examples</artifactId>
+		<version>0.0.1-SNAPSHOT</version>
+	</parent>
+
+	<artifactId>module-10</artifactId>
+	<name>Module 10: Testing LDAP Code</name>
+
+	<dependencies>
+		<!-- Spring LDAP's own test support: EmbeddedLdapServer, LdifPopulator, TestContextSourceFactoryBean, LdapTestUtils -->
+		<dependency>
+			<groupId>org.springframework.ldap</groupId>
+			<artifactId>spring-ldap-test</artifactId>
+			<scope>test</scope>
+		</dependency>
+		<!-- @DataLdapTest, Spring Boot's LDAP test slice -->
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-data-ldap-test</artifactId>
+			<scope>test</scope>
+		</dependency>
+		<!-- A real OpenLDAP server in Docker for the tests tagged "openldap" -->
+		<dependency>
+			<groupId>org.testcontainers</groupId>
+			<artifactId>testcontainers-junit-jupiter</artifactId>
+			<scope>test</scope>
+		</dependency>
+	</dependencies>
+
+	<profiles>
+		<!-- mvn test -pl module-10 -Popenldap: only the OpenLDAP tests (needs Docker) -->
+		<profile>
+			<id>openldap</id>
+			<properties>
+				<groups>openldap</groups>
+			</properties>
+		</profile>
+		<!-- mvn test -pl module-10 -Pno-docker: everything except the OpenLDAP tests -->
+		<profile>
+			<id>no-docker</id>
+			<properties>
+				<excludedGroups>openldap,expected-failure-tests</excludedGroups>
+			</properties>
+		</profile>
+	</profiles>
+
+</project>

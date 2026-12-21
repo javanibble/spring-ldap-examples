@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+
+	<groupId>com.javanibble</groupId>
+	<artifactId>spring-ldap-examples</artifactId>
+	<version>0.0.1-SNAPSHOT</version>
+	<packaging>pom</packaging>
+
+	<name>Project: Directory Programming with Spring LDAP</name>
+
+	<modules>
+		<module>module-01</module>
+		<module>module-02</module>
+		<module>module-03</module>
+		<module>module-04</module>
+		<module>module-05</module>
+		<module>module-06</module>
+		<module>module-07</module>
+		<module>module-08</module>
+		<module>module-09</module>
+		<module>module-10</module>
+		<module>module-11</module>
+		<module>module-12</module>
+		<module>module-13</module>
+		<module>module-14</module>
+		<module>module-15</module>
+		<module>module-16</module>
+	</modules>
+
+	<properties>
+		<java.version>26</java.version>
+		<maven.compiler.release>${java.version}</maven.compiler.release>
+		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+		<project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
+		<!-- Tests that fail on purpose (Module 1, section 3 and others) are excluded by default. Override on the command line: -DexcludedGroups=none -->
+		<excludedGroups>expected-failure-tests</excludedGroups>
+		<!-- Spring Boot 4.2.1 manages Spring LDAP 4.2.1, Spring Framework 7.1.1, Spring Security 7.2.1,
+		     UnboundID LDAP SDK 7.0.7 and Testcontainers 2.0.5, so one BOM pins the whole stack. -->
+		<spring-boot.version>4.2.1</spring-boot.version>
+		<junit.version>6.1.3</junit.version>
+	</properties>
+
+	<dependencies>
+		<!-- Spring LDAP itself (spring-ldap-core, spring-data-commons) plus Boot's LDAP auto-configuration. -->
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-ldap</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>org.junit.jupiter</groupId>
+			<artifactId>junit-jupiter</artifactId>
+			<scope>test</scope>
+		</dependency>
+		<dependency>
+			<groupId>org.assertj</groupId>
+			<artifactId>assertj-core</artifactId>
+			<scope>test</scope>
+		</dependency>
+		<!-- The in-process directory server every module tests against: no Docker, no install. -->
+		<dependency>
+			<groupId>com.unboundid</groupId>
+			<artifactId>unboundid-ldapsdk</artifactId>
+			<scope>test</scope>
+		</dependency>
+	</dependencies>
+
+	<dependencyManagement>
+		<dependencies>
+			<!-- Declared before Spring Boot's BOM: when two imported BOMs manage the same artifact, the first one wins. -->
+			<dependency>
+				<groupId>org.junit</groupId>
+				<artifactId>junit-bom</artifactId>
+				<version>${junit.version}</version>
+				<type>pom</type>
+				<scope>import</scope>
+			</dependency>
+			<dependency>
+				<groupId>org.springframework.boot</groupId>
+				<artifactId>spring-boot-dependencies</artifactId>
+				<version>${spring-boot.version}</version>
+				<type>pom</type>
+				<scope>import</scope>
+			</dependency>
+		</dependencies>
+	</dependencyManagement>
+
+	<build>
+		<pluginManagement>
+			<plugins>
+				<plugin>
+					<groupId>org.apache.maven.plugins</groupId>
+					<artifactId>maven-compiler-plugin</artifactId>
+					<version>3.16.0</version>
+					<configuration>
+						<release>${java.version}</release>
+						<!-- Keeps parameter names in the bytecode, so parameterized test display names read "username = emma" instead of "arg0 = emma". -->
+						<parameters>true</parameters>
+					</configuration>
+				</plugin>
+				<plugin>
+					<groupId>org.apache.maven.plugins</groupId>
+					<artifactId>maven-surefire-plugin</artifactId>
+					<version>3.7.0</version>
+				</plugin>
+			</plugins>
+		</pluginManagement>
+	</build>
+
+</project>
